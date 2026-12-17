@@ -267,7 +267,7 @@ pages.push({
     <div>
       <h1><span class="hero-welcome">Welcome to Vumbela</span><span class="hero-type" data-hero-type><span class="sr-only">Chat with people in other countries.</span><span class="hero-type-sizer" aria-hidden="true">Chat with people <em>in other countries.</em></span><span class="hero-type-live" aria-hidden="true"></span></span></h1>
       <script>(function(){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("type-ready");}catch(e){}})();</script>
-      <p class="lede">Vumbela is a home for international conversation, language exchange, and digital learning. Choose your country, then send 3 free messages. Create an account when you want to continue.</p>
+      <p class="lede">Vumbela is a home for international conversations, Language exchange and digital learning offering endless earning opportunities. Choose your country, then send three free messages for trial and create your account immediately to get started.</p>
       <div class="hero-actions">
         <a class="btn btn-gold btn-pop" href="/chat/country/">Start Chat</a>
         <a class="btn btn-live" href="/chat/">How chat works</a>
