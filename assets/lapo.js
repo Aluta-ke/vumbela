@@ -92,6 +92,46 @@
     };
   }
 
+  function initHeroType() {
+    var root = document.querySelector("[data-hero-type]");
+    if (!root || !document.documentElement.classList.contains("type-ready")) return;
+    var live = root.querySelector(".hero-type-live");
+    if (!live) return;
+    var caret = document.createElement("span");
+    caret.className = "hero-caret";
+    caret.setAttribute("aria-hidden", "true");
+    live.appendChild(caret);
+    var plain = "Chat with people ";
+    var italic = "in other countries.";
+    var sequence = [];
+    var index;
+    for (index = 0; index < plain.length; index += 1) sequence.push({ t: plain.charAt(index), em: false });
+    for (index = 0; index < italic.length; index += 1) sequence.push({ t: italic.charAt(index), em: true });
+    var cursor = 0;
+    var em = null;
+    function tick() {
+      if (cursor >= sequence.length) {
+        root.classList.add("is-done");
+        return;
+      }
+      var item = sequence[cursor];
+      cursor += 1;
+      if (item.em) {
+        if (!em) {
+          em = document.createElement("em");
+          live.insertBefore(em, caret);
+        }
+        em.appendChild(document.createTextNode(item.t));
+      } else {
+        live.insertBefore(document.createTextNode(item.t), caret);
+      }
+      var wait = item.t === " " ? 70 : 38;
+      if (cursor === plain.length) wait += 280;
+      window.setTimeout(tick, wait);
+    }
+    window.setTimeout(tick, 420);
+  }
+
   function initNav() {
     var toggle = document.querySelector("[data-nav-toggle]");
     var nav = document.querySelector("[data-nav]");
@@ -631,6 +671,7 @@
 
   markLively();
   initNav();
+  initHeroType();
   initActivityFeed();
   initCopy();
   initPreviewForms();

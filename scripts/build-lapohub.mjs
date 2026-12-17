@@ -101,7 +101,7 @@ function shell({ title, description, pathname, body, noindex = false }) {
   </div>
   <div class="wrap fine" style="margin-top:18px">© 2026 Vumbela · <a href="${SITE}/">vumbela.com</a></div>
 </footer>
-<script src="/assets/lapo.js?v=11" defer></script>
+<script src="/assets/lapo.js?v=12" defer></script>
 <script src="/pwa-install.js" defer></script>
 </body>
 </html>`;
@@ -265,7 +265,8 @@ pages.push({
   description: "Vumbela is a digital platform for international communication, language exchange, digital learning, interactive activities, and online education.",
   body: `<section class="wrap hero">
     <div>
-      <h1><span class="hero-welcome">Welcome to Vumbela</span>Chat with people <em>in other countries.</em></h1>
+      <h1><span class="hero-welcome">Welcome to Vumbela</span><span class="hero-type" data-hero-type><span class="sr-only">Chat with people in other countries.</span><span class="hero-type-sizer" aria-hidden="true">Chat with people <em>in other countries.</em></span><span class="hero-type-live" aria-hidden="true"></span></span></h1>
+      <script>(function(){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("type-ready");}catch(e){}})();</script>
       <p class="lede">Vumbela is a home for international conversation, language exchange, and digital learning. Choose your country, then send 3 free messages. Create an account when you want to continue.</p>
       <div class="hero-actions">
         <a class="btn btn-gold btn-pop" href="/chat/country/">Start Chat</a>
