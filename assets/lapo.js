@@ -97,10 +97,6 @@
     if (!root || !document.documentElement.classList.contains("type-ready")) return;
     var live = root.querySelector(".hero-type-live");
     if (!live) return;
-    var caret = document.createElement("span");
-    caret.className = "hero-caret";
-    caret.setAttribute("aria-hidden", "true");
-    live.appendChild(caret);
     var plain = "Chat with people ";
     var italic = "in other countries.";
     var sequence = [];
@@ -119,17 +115,17 @@
       if (item.em) {
         if (!em) {
           em = document.createElement("em");
-          live.insertBefore(em, caret);
+          live.appendChild(em);
         }
         em.appendChild(document.createTextNode(item.t));
       } else {
-        live.insertBefore(document.createTextNode(item.t), caret);
+        live.appendChild(document.createTextNode(item.t));
       }
-      var wait = item.t === " " ? 70 : 38;
-      if (cursor === plain.length) wait += 280;
+      var wait = item.t === " " ? 18 : 12;
+      if (cursor === plain.length) wait += 70;
       window.setTimeout(tick, wait);
     }
-    window.setTimeout(tick, 420);
+    window.setTimeout(tick, 140);
   }
 
   function initNav() {

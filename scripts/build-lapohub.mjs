@@ -101,7 +101,7 @@ function shell({ title, description, pathname, body, noindex = false }) {
   </div>
   <div class="wrap fine" style="margin-top:18px">© 2026 Vumbela · <a href="${SITE}/">vumbela.com</a></div>
 </footer>
-<script src="/assets/lapo.js?v=12" defer></script>
+<script src="/assets/lapo.js?v=13" defer></script>
 <script src="/pwa-install.js" defer></script>
 </body>
 </html>`;
