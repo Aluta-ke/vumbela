@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /login
+
+Sitemap: https://vumbela.com/sitemap.xml
+Host: vumbela.com
