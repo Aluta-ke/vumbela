@@ -778,72 +778,66 @@
     var peopleStart = 0;
     var messageStart = 0;
     var people = [
-      { name: "Emily", country: "US", mins: 0 },
-      { name: "Daniel", country: "NG", mins: 2 },
-      { name: "Anna", country: "DE", mins: 0 },
-      { name: "James", country: "RW", mins: 4 },
-      { name: "Sophia", country: "GH", mins: 0 },
-      { name: "David", country: "FR", mins: 6 },
-      { name: "Emma", country: "TZ", mins: 0 },
-      { name: "Lars", country: "SE", mins: 3 },
-      { name: "Ingrid", country: "ET", mins: 0 },
-      { name: "Marco", country: "IT", mins: 8 },
-      { name: "Grace", country: "UG", mins: 1 },
-      { name: "Sarah", country: "KE", mins: 0 },
-      { name: "Noah", country: "GB", mins: 5, photo: "james" },
-      { name: "Amina", country: "TZ", mins: 0, photo: "emma" },
-      { name: "Pierre", country: "CM", mins: 7, photo: "david" },
-      { name: "Chloe", country: "CA", mins: 0, photo: "sophia" },
-      { name: "Hugo", country: "NL", mins: 4, photo: "lars" },
-      { name: "Lina", country: "RW", mins: 0, photo: "anna" },
-      { name: "Owen", country: "AU", mins: 9, photo: "marco" },
-      { name: "Zola", country: "ZM", mins: 2, photo: "grace" },
-      { name: "Kwame", country: "GH", mins: 0, photo: "daniel" },
-      { name: "Fatima", country: "NG", mins: 3, photo: "sarah" },
-      { name: "Jonas", country: "NO", mins: 0, photo: "ingrid" },
-      { name: "Aisha", country: "KE", mins: 6, photo: "emily" },
-      { name: "Luca", country: "IT", mins: 1, photo: "marco" },
-      { name: "Nadia", country: "BW", mins: 0, photo: "sophia" },
-      { name: "Samuel", country: "ET", mins: 5, photo: "david" },
-      { name: "Mia", country: "US", mins: 0, photo: "anna" },
-      { name: "Ibrahim", country: "SO", mins: 8, photo: "james" },
-      { name: "Elena", country: "BI", mins: 2, photo: "ingrid" },
-      { name: "Peter", country: "UG", mins: 0, photo: "lars" },
-      { name: "Hana", country: "DJ", mins: 4, photo: "grace" }
+      { name: "Nia", country: "KE", mins: 0 },
+      { name: "Juma", country: "KE", mins: 2 },
+      { name: "Leila", country: "TZ", mins: 0 },
+      { name: "Kojo", country: "GH", mins: 4 },
+      { name: "Yara", country: "TZ", mins: 0 },
+      { name: "Theo", country: "NL", mins: 6 },
+      { name: "Carmen", country: "US", mins: 0 },
+      { name: "Musa", country: "UG", mins: 3 },
+      { name: "Amara", country: "UG", mins: 0 },
+      { name: "Jordan", country: "US", mins: 8 },
+      { name: "Elise", country: "FR", mins: 1 },
+      { name: "Callum", country: "GB", mins: 0 },
+      { name: "Achieng", country: "KE", mins: 5, photo: "yara" },
+      { name: "Baraka", country: "RW", mins: 0, photo: "kojo" },
+      { name: "Nora", country: "NO", mins: 4, photo: "elise" },
+      { name: "Ade", country: "NG", mins: 0, photo: "juma" },
+      { name: "Pendo", country: "TZ", mins: 6, photo: "nia" },
+      { name: "Lukas", country: "DE", mins: 1, photo: "theo" },
+      { name: "Sana", country: "SO", mins: 0, photo: "amara" },
+      { name: "Halima", country: "ET", mins: 3, photo: "leila" },
+      { name: "Chris", country: "GB", mins: 0, photo: "callum" },
+      { name: "Zawadi", country: "ZM", mins: 5, photo: "carmen" },
+      { name: "Jean", country: "CM", mins: 0, photo: "musa" },
+      { name: "Marta", country: "DE", mins: 7, photo: "elise" },
+      { name: "Tendo", country: "UG", mins: 2, photo: "kojo" },
+      { name: "Ines", country: "FR", mins: 0, photo: "leila" },
+      { name: "Dalmar", country: "SO", mins: 4, photo: "juma" },
+      { name: "Ruth", country: "RW", mins: 0, photo: "amara" },
+      { name: "Nuru", country: "BI", mins: 8, photo: "nia" }
     ];
     var messages = [
-      { name: "Emily", country: "US", mins: 0, text: "Hi! Can someone teach me basic Swahili?" },
-      { name: "Amina", country: "TZ", mins: 0, text: "Habari from Tanzania. Let's practise Swahili." },
-      { name: "Lina", country: "RW", mins: 0, text: "Muraho from Rwanda. I can help with Kinyarwanda." },
-      { name: "Noah", country: "GB", mins: 5, text: "Hello. Can we chat in English for a few minutes?" },
-      { name: "Kwame", country: "GH", mins: 0, text: "Hello from Ghana. Shall we practise English and Akan?" },
-      { name: "Fatima", country: "NG", mins: 3, text: "Hello from Nigeria. I can share a simple Yoruba greeting." },
-      { name: "Chloe", country: "CA", mins: 0, text: "I would love to practise Swahili with someone from Kenya." },
-      { name: "James", country: "RW", mins: 4, text: "Muraho! A short Kinyarwanda greeting is a good start." },
-      { name: "Ingrid", country: "ET", mins: 0, text: "Selam from Ethiopia. Can we practise Amharic and English?" },
-      { name: "Hugo", country: "NL", mins: 4, text: "I want to learn a few words of Kinyarwanda." },
-      { name: "Sarah", country: "KE", mins: 0, text: "Habari from Kenya. Swahili or English, both are welcome." },
-      { name: "Zola", country: "ZM", mins: 2, text: "Hello from Zambia. I was active a few minutes ago." },
-      { name: "Anna", country: "DE", mins: 0, text: "Muraho! I would love to practise Kinyarwanda." },
-      { name: "Pierre", country: "CM", mins: 7, text: "Hello from Cameroon. English or French is fine." },
-      { name: "Mia", country: "US", mins: 0, text: "How do you say thank you in Swahili?" },
-      { name: "Samuel", country: "ET", mins: 5, text: "Selam. I was here a few minutes ago and can share Amharic." },
-      { name: "Grace", country: "UG", mins: 1, text: "Hello. I can practise English, and a little Luganda too." },
-      { name: "Nadia", country: "BW", mins: 0, text: "Hello from Botswana. Shall we chat in English?" },
-      { name: "Owen", country: "AU", mins: 9, text: "I popped in a few minutes ago. Anyone up for Swahili?" },
-      { name: "Peter", country: "UG", mins: 0, text: "Hello from Uganda. English is perfect to start." },
-      { name: "Elena", country: "BI", mins: 2, text: "Hello from Burundi. I would like friends in Kenya and Rwanda." },
-      { name: "Aisha", country: "KE", mins: 6, text: "Habari. I can help with Swahili when I am back." },
-      { name: "Jonas", country: "NO", mins: 0, text: "Hello from Norway. Can we practise English together?" },
-      { name: "Ibrahim", country: "SO", mins: 8, text: "Hello from Somalia. I can practise English with you." },
-      { name: "David", country: "FR", mins: 6, text: "Hello! Can we chat in English and a little Swahili?" },
-      { name: "Emma", country: "TZ", mins: 0, text: "Karibu. Swahili practice is open if you want to join." },
-      { name: "Luca", country: "IT", mins: 1, text: "Ciao! I would like to learn Kinyarwanda greetings." },
-      { name: "Sophia", country: "GH", mins: 0, text: "I am online now. Let's try a short English chat." },
-      { name: "Marco", country: "IT", mins: 8, text: "I stepped away a few minutes ago. Happy to practise later." },
-      { name: "Hana", country: "DJ", mins: 4, text: "Hello from Djibouti. I am learning Swahili." },
-      { name: "Daniel", country: "NG", mins: 2, text: "I was active a few minutes ago. Yoruba or English works." },
-      { name: "Lars", country: "SE", mins: 3, text: "I want to practise Kinyarwanda with someone from Rwanda." }
+      { name: "Nia", country: "KE", mins: 0, text: "Habari from Nairobi. Swahili or English, either is fine." },
+      { name: "Yara", country: "TZ", mins: 0, text: "Karibu. I can practise Swahili with you for a few minutes." },
+      { name: "Baraka", country: "RW", mins: 0, text: "Muraho from Kigali. A short Kinyarwanda greeting is a good start." },
+      { name: "Callum", country: "GB", mins: 0, text: "Hello. Can we chat in English for a few minutes?" },
+      { name: "Kojo", country: "GH", mins: 4, text: "Hello from Accra. English is perfect, and I know a little Twi." },
+      { name: "Ade", country: "NG", mins: 0, text: "Hello from Lagos. I can share a simple Yoruba greeting." },
+      { name: "Leila", country: "TZ", mins: 0, text: "I would like to practise English with someone outside Tanzania." },
+      { name: "Amara", country: "UG", mins: 0, text: "Hello from Kampala. English, and a little Luganda if you want." },
+      { name: "Halima", country: "ET", mins: 3, text: "Selam from Addis. Can we mix Amharic and English?" },
+      { name: "Theo", country: "NL", mins: 6, text: "I want to learn a few words of Kinyarwanda." },
+      { name: "Achieng", country: "KE", mins: 5, text: "Habari. I stepped away, but Swahili practice is still open." },
+      { name: "Zawadi", country: "ZM", mins: 5, text: "Hello from Lusaka. I was here a few minutes ago." },
+      { name: "Marta", country: "DE", mins: 7, text: "Hallo. I would love to practise Kinyarwanda slowly." },
+      { name: "Jean", country: "CM", mins: 0, text: "Hello from Douala. English or French is fine." },
+      { name: "Carmen", country: "US", mins: 0, text: "How do you say thank you in Swahili?" },
+      { name: "Sana", country: "SO", mins: 0, text: "Hello from Mogadishu. Shall we chat in English?" },
+      { name: "Nora", country: "NO", mins: 4, text: "Hello from Oslo. Can we practise English together?" },
+      { name: "Elise", country: "FR", mins: 1, text: "Bonjour. Can we chat in English and a little Swahili?" },
+      { name: "Pendo", country: "TZ", mins: 6, text: "Karibu. I can help with Swahili when I am back." },
+      { name: "Tendo", country: "UG", mins: 2, text: "Hello from Uganda. English is a good place to start." },
+      { name: "Nuru", country: "BI", mins: 8, text: "Hello from Burundi. I would like friends in Kenya and Rwanda." },
+      { name: "Jordan", country: "US", mins: 8, text: "I popped in earlier. Anyone up for a short Swahili chat?" },
+      { name: "Ines", country: "FR", mins: 0, text: "I am online now. Let's try a short English chat." },
+      { name: "Dalmar", country: "SO", mins: 4, text: "Hello. I can practise English with you." },
+      { name: "Ruth", country: "RW", mins: 0, text: "Muraho. I can help with a Kinyarwanda greeting." },
+      { name: "Lukas", country: "DE", mins: 1, text: "I would like to learn Kinyarwanda greetings." },
+      { name: "Juma", country: "KE", mins: 2, text: "I was active a few minutes ago. Swahili or English works." },
+      { name: "Chris", country: "GB", mins: 0, text: "Hello from Manchester. Happy to practise English." },
+      { name: "Musa", country: "UG", mins: 3, text: "Hello. I can stay for a short Luganda and English chat." }
     ];
     var tickerIcons = {
       join: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.2" r="2.1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.6 13c.4-2.1 1.8-3.2 3.4-3.2s3 .1 3.4 3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M11 6.2v3.6M9.2 8h3.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
@@ -853,18 +847,18 @@
       bonus: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.4" y="7" width="11.2" height="6.4" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v6.4M2.4 9.2h11.2" stroke="currentColor" stroke-width="1.3"/><path d="M8 7C6.8 4.8 4.6 5 4.6 6.4S7 7 8 7s2.4-1.4 3.4-.6S9.2 4.8 8 7z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'
     };
     var activities = [
-      { country: "RW", kind: "join", text: "James from Rwanda joins Vumbela." },
-      { country: "KE", kind: "register", text: "Sarah from Kenya registers an account." },
-      { country: "TZ", kind: "chat", text: "Emma from Tanzania opens a Swahili chat." },
-      { country: "NG", kind: "chat", text: "Daniel from Nigeria says hello in English." },
-      { country: "GH", kind: "activity", text: "Sophia from Ghana tries a language activity." },
-      { country: "ET", kind: "join", text: "Ingrid from Ethiopia joins Vumbela." },
-      { country: "DE", kind: "chat", text: "Anna from Germany practises Kinyarwanda." },
-      { country: "GB", kind: "activity", text: "Michael from the UK tries an activity." },
-      { country: "RW", kind: "chat", text: "James from Rwanda shares a Kinyarwanda greeting." },
-      { country: "FR", kind: "register", text: "David from France registers an account." },
-      { country: "UG", kind: "bonus", text: "Grace from Uganda may qualify for UGX 10,000." },
-      { country: "CM", kind: "join", text: "Paul from Cameroon joins Vumbela." }
+      { country: "RW", kind: "join", text: "Baraka from Rwanda joins Vumbela." },
+      { country: "KE", kind: "register", text: "Nia from Kenya registers an account." },
+      { country: "TZ", kind: "chat", text: "Yara from Tanzania opens a Swahili chat." },
+      { country: "NG", kind: "chat", text: "Ade from Nigeria says hello in English." },
+      { country: "GH", kind: "activity", text: "Kojo from Ghana tries a language activity." },
+      { country: "ET", kind: "join", text: "Halima from Ethiopia joins Vumbela." },
+      { country: "DE", kind: "chat", text: "Marta from Germany practises Kinyarwanda." },
+      { country: "GB", kind: "activity", text: "Callum from the UK tries an activity." },
+      { country: "RW", kind: "chat", text: "Ruth from Rwanda shares a Kinyarwanda greeting." },
+      { country: "FR", kind: "register", text: "Elise from France registers an account." },
+      { country: "UG", kind: "bonus", text: "Amara from Uganda may qualify for UGX 10,000." },
+      { country: "CM", kind: "join", text: "Jean from Cameroon joins Vumbela." }
     ];
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -912,7 +906,7 @@
       if (img.getAttribute("src") !== next) img.src = next;
     }
 
-    var knownPhotos = { emily: 1, daniel: 1, anna: 1, james: 1, sophia: 1, david: 1, emma: 1, lars: 1, ingrid: 1, marco: 1, grace: 1, sarah: 1 };
+    var knownPhotos = { nia: 1, juma: 1, leila: 1, kojo: 1, yara: 1, theo: 1, carmen: 1, musa: 1, amara: 1, jordan: 1, elise: 1, callum: 1 };
 
     function setPortrait(box, person) {
       var img = box.querySelector("img");
@@ -1335,14 +1329,14 @@
     }
     function pickPartner(code) {
       var pool = [
-        { name: "Emily", country: "US", place: "the United States", photo: "emily" },
-        { name: "Anna", country: "DE", place: "Germany", photo: "anna" },
-        { name: "David", country: "FR", place: "France", photo: "david" },
-        { name: "Lars", country: "SE", place: "Sweden", photo: "lars" },
-        { name: "Noah", country: "GB", place: "the United Kingdom", photo: "james" },
-        { name: "Chloe", country: "CA", place: "Canada", photo: "sophia" },
-        { name: "Marco", country: "IT", place: "Italy", photo: "marco" },
-        { name: "Jonas", country: "NO", place: "Norway", photo: "ingrid" }
+        { name: "Carmen", country: "US", place: "the United States", photo: "carmen" },
+        { name: "Marta", country: "DE", place: "Germany", photo: "elise" },
+        { name: "Elise", country: "FR", place: "France", photo: "elise" },
+        { name: "Nora", country: "NO", place: "Norway", photo: "elise" },
+        { name: "Callum", country: "GB", place: "the United Kingdom", photo: "callum" },
+        { name: "Theo", country: "NL", place: "the Netherlands", photo: "theo" },
+        { name: "Lukas", country: "DE", place: "Germany", photo: "theo" },
+        { name: "Jordan", country: "US", place: "the United States", photo: "jordan" }
       ];
       var n = (code.charCodeAt(0) || 0) + (code.charCodeAt(1) || 0);
       for (var i = 0; i < pool.length; i++) {

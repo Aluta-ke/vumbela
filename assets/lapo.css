@@ -459,6 +459,7 @@ a.btn.wa-live:hover,
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center 22%;
 }
 .lgc-letter {
   color: #fffaf4;
