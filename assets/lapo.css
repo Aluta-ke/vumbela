@@ -28,10 +28,10 @@ body {
   font-family: var(--sans);
   color: var(--ink);
   background:
-    radial-gradient(1100px 640px at 50% 38%, rgba(255, 255, 255, 0.72), transparent 62%),
-    radial-gradient(920px 460px at 108% -6%, rgba(196, 98, 42, 0.34), transparent 60%),
-    radial-gradient(680px 380px at -8% 100%, rgba(140, 86, 42, 0.24), transparent 58%),
-    linear-gradient(168deg, #edd8c0 0%, #d7b48e 48%, #e2c4a0 100%);
+    radial-gradient(1100px 640px at 50% 38%, rgba(255, 255, 255, 0.62), transparent 62%),
+    radial-gradient(920px 460px at 108% -6%, rgba(122, 86, 168, 0.28), transparent 60%),
+    radial-gradient(680px 380px at -8% 100%, rgba(91, 77, 134, 0.22), transparent 58%),
+    linear-gradient(168deg, #f4eef8 0%, #e3d4f0 48%, #efe4f6 100%);
   background-attachment: fixed;
   line-height: 1.55;
   padding-bottom: 28px;
@@ -43,8 +43,8 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(92, 58, 32, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(92, 58, 32, 0.07) 1px, transparent 1px);
+    linear-gradient(rgba(91, 77, 134, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91, 77, 134, 0.08) 1px, transparent 1px);
   background-size: 76px 76px;
   mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 74%);
 }
@@ -359,8 +359,10 @@ a.btn.wa-live:hover,
 .lgc-stack { display: grid; gap: 12px; min-width: 0; }
 .lgc-card {
   background:
-    radial-gradient(520px 220px at 100% 0%, rgba(122, 86, 168, 0.18), transparent 62%),
-    linear-gradient(180deg, #f4eef8 0%, #e3d4f0 100%);
+    radial-gradient(420px 180px at 50% 30%, rgba(255, 255, 255, 0.72), transparent 62%),
+    radial-gradient(280px 140px at 108% 0%, rgba(196, 98, 42, 0.28), transparent 60%),
+    radial-gradient(220px 120px at 0% 100%, rgba(140, 86, 42, 0.18), transparent 58%),
+    linear-gradient(168deg, #edd8c0 0%, #d7b48e 48%, #e2c4a0 100%);
   color: var(--ink);
   border-radius: 28px;
   overflow: hidden;
@@ -987,8 +989,10 @@ a.card:hover { transform: translateY(-3px); }
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: 14px;
   background:
-    radial-gradient(520px 220px at 100% 0%, rgba(122, 86, 168, 0.18), transparent 62%),
-    linear-gradient(180deg, #f4eef8 0%, #e3d4f0 100%);
+    radial-gradient(420px 180px at 50% 30%, rgba(255, 255, 255, 0.72), transparent 62%),
+    radial-gradient(280px 140px at 108% 0%, rgba(196, 98, 42, 0.28), transparent 60%),
+    radial-gradient(220px 120px at 0% 100%, rgba(140, 86, 42, 0.18), transparent 58%),
+    linear-gradient(168deg, #edd8c0 0%, #d7b48e 48%, #e2c4a0 100%);
   color: var(--ink);
   border: 1px solid rgba(11, 61, 74, 0.1);
   border-radius: 28px;
