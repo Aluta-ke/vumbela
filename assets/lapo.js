@@ -1258,6 +1258,41 @@
       } catch (e) { return { messages: [] }; }
     }
     var holdReply = false;
+    var replyPhase = "";
+    var greetingShown = readMessages().messages.length > 0;
+    try {
+      if (sessionStorage.getItem("vumbela.chat.greeted") === session.code) greetingShown = true;
+    } catch (e) {}
+    var replyTimers = [];
+    function clearReplyTimers() {
+      replyTimers.forEach(function (timer) { window.clearTimeout(timer); });
+      replyTimers = [];
+    }
+    function releaseSend() {
+      sending = false;
+      var sendBtn = compose.querySelector("[data-chat-send]");
+      if (sendBtn) sendBtn.disabled = false;
+    }
+    function stageReply(kind) {
+      clearReplyTimers();
+      replyPhase = "typing";
+      if (kind === "answer") holdReply = true;
+      paintOwn();
+      replyTimers.push(window.setTimeout(function () {
+        replyPhase = "sending";
+        paintOwn();
+      }, 10000));
+      replyTimers.push(window.setTimeout(function () {
+        replyPhase = "";
+        holdReply = false;
+        if (kind === "greeting") {
+          greetingShown = true;
+          try { sessionStorage.setItem("vumbela.chat.greeted", session.code); } catch (e) {}
+        }
+        paintOwn();
+        releaseSend();
+      }, 13000));
+    }
     var WORDS = {
       Swahili: { hello: "habari", thanks: "asante" },
       Luganda: { hello: "oli otya", thanks: "webale" },
@@ -1360,7 +1395,8 @@
       var feed = compose.querySelector("[data-own-feed]");
       var language = session.language || "English";
       var saved = readMessages().messages;
-      var lines = [{ role: "partner", text: lineFor(language, 0, session.name) }];
+      var lines = [];
+      if (greetingShown) lines.push({ role: "partner", text: lineFor(language, 0, session.name) });
       saved.forEach(function (item, index) {
         lines.push({ role: "you", text: item.text, country: item.country || session.code });
         var waiting = holdReply && index === saved.length - 1;
@@ -1375,14 +1411,19 @@
         row.appendChild(msg);
         feed.appendChild(row);
       });
-      if (holdReply) {
+      if (replyPhase) {
         var typing = document.createElement("div");
         typing.className = "bubble-row is-them";
-        var dots = document.createElement("p");
-        dots.className = "typing-dots";
-        dots.setAttribute("aria-label", partner.name + " is typing");
-        dots.innerHTML = "<i></i><i></i><i></i>";
-        typing.appendChild(dots);
+        var status = document.createElement("p");
+        if (replyPhase === "sending") {
+          status.className = "typing-status";
+          status.textContent = "Sending";
+        } else {
+          status.className = "typing-dots";
+          status.setAttribute("aria-label", partner.name + " is typing");
+          status.innerHTML = "<i></i><i></i><i></i>";
+        }
+        typing.appendChild(status);
         feed.appendChild(typing);
       }
       feed.scrollTop = saved.length ? feed.scrollHeight : 0;
@@ -1463,7 +1504,7 @@
     regCard.querySelector("[data-maybe-later]").addEventListener("click", function () { regModal.hidden = true; });
     compose.querySelector("[data-chat-form]").addEventListener("submit", function (event) {
       event.preventDefault();
-      if (sending) return;
+      if (sending || replyPhase) return;
       var input = compose.querySelector("[data-chat-input]");
       var text = input.value.replace(/\s+/g, " ").trim();
       if (!text) return;
@@ -1494,16 +1535,12 @@
           compose.querySelector("[data-chat-count]").textContent = "Message was not sent.";
           return;
         }
-        holdReply = true;
         if (result.data) applyQuota(result.data);
         input.value = "";
         input.readOnly = true;
         input.blur();
         paintCount();
-        window.setTimeout(function () {
-          holdReply = false;
-          paintOwn();
-        }, 900);
+        stageReply("answer");
       }).catch(function () {
         var local = readMessages();
         if (local.messages.length >= FREE_LIMIT) {
@@ -1513,24 +1550,19 @@
         local.messages.push({ text: text, country: session.code, language: session.language || "English" });
         try { localStorage.setItem(MESSAGE_KEY, JSON.stringify(local)); } catch (e) {}
         serverUsed = local.messages.length;
-        holdReply = true;
         input.value = "";
         input.readOnly = true;
         input.blur();
-        paintOwn();
         paintCount();
-        window.setTimeout(function () {
-          holdReply = false;
-          paintOwn();
-        }, 900);
+        stageReply("answer");
       }).then(function () {
-        sending = false;
-        sendBtn.disabled = false;
+        if (!replyPhase) releaseSend();
       });
     });
     paintLanguages();
     paintOwn();
     paintCount();
+    if (!greetingShown) stageReply("greeting");
     var answerBox = compose.querySelector("[data-chat-input]");
     if (answerBox) {
       answerBox.readOnly = true;

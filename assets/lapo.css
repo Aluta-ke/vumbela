@@ -638,6 +638,7 @@ a.lgc-join, button.lgc-join { width: 100%; border: 0; cursor: pointer; font: inh
 .bubble-row.is-mine { justify-content: flex-end; }
 .bubble-row p { max-width: min(78%, 420px); margin: 0; padding: 10px 12px; border-radius: 16px 16px 16px 4px; background: #fff; box-shadow: 0 1px 0 rgba(28,36,51,.06); }
 .bubble-row.is-mine p { background: #1d4f91; color: #fff; border-radius: 16px 16px 4px 16px; }
+.typing-status { margin: 0; color: #4a6570; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.01em; }
 .typing-dots { display: inline-flex; gap: 4px; align-items: center; min-width: 52px; }
 .typing-dots i { width: 7px; height: 7px; border-radius: 50%; background: #8b8378; animation: lgc-dot 1s infinite ease-in-out; }
 .typing-dots i:nth-child(2) { animation-delay: 0.15s; }
