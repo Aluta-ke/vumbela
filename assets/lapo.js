@@ -3,6 +3,15 @@
 
   var REG = "https://www.lofthela.com/user/register.php?ref=Lapohub";
 
+  function practiceLanguage(row) {
+    if (!row) return "English";
+    var i;
+    for (i = 2; i < row.length; i += 1) {
+      if (row[i] && row[i] !== "English") return row[i];
+    }
+    return row[2] || "English";
+  }
+
   function isChatLaunch(link) {
     var text = (link.textContent || "").replace(/\s+/g, " ").trim();
     if (text === "Start Chat" || text === "Start Chat →" || text === "Choose country" || text === "Register to chat") return true;
@@ -42,7 +51,8 @@
     var links = document.querySelectorAll("a");
     for (var i = 0; i < links.length; i++) {
       var text = links[i].textContent.replace(/\s+/g, " ").trim();
-      if (text === "Contact Us" || text === "Join WhatsApp Channel") links[i].classList.add("wa-live");
+      if (text === "Contact Us") links[i].classList.add("contact-btn");
+      else if (text === "Join WhatsApp Channel") links[i].classList.add("wa-live");
     }
     var labels = document.querySelectorAll(".pill-live, .card .meta");
     for (var j = 0; j < labels.length; j++) {
@@ -81,13 +91,13 @@
     if (region === "UG") {
       return {
         place: "Uganda",
-        amount: "UGX 10,000",
+        amount: "UGX 15,000",
         status: "Promotion. Added to your active account wallet and credited immediately after activation."
       };
     }
     return {
       place: "Other regions",
-      amount: "USD 2",
+      amount: "USD 3",
       status: "Promotion. Added to your active account wallet and credited immediately after activation."
     };
   }
@@ -857,7 +867,7 @@
       { country: "GB", kind: "activity", text: "Callum from the UK tries an activity." },
       { country: "RW", kind: "chat", text: "Ruth from Rwanda shares a Kinyarwanda greeting." },
       { country: "FR", kind: "register", text: "Elise from France registers an account." },
-      { country: "UG", kind: "bonus", text: "Amara from Uganda may qualify for UGX 10,000." },
+      { country: "UG", kind: "bonus", text: "Amara from Uganda may qualify for UGX 15,000." },
       { country: "CM", kind: "join", text: "Jean from Cameroon joins Vumbela." }
     ];
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1143,7 +1153,7 @@
         btn.appendChild(hint);
       }
       btn.addEventListener("click", function () {
-        picked = { code: row[0], name: row[1], language: row[2] || "English" };
+        picked = { code: row[0], name: row[1], language: practiceLanguage(row) };
         sessionStorage.setItem(SESSION_KEY, JSON.stringify(picked));
         window.location.href = "/chat/free/";
       });
@@ -1184,7 +1194,7 @@
     function suggestCountry(code) {
       var row = countryByCode(code);
       if (!row) return;
-      suggested = { code: row[0], name: row[1], language: row[2] || "English" };
+      suggested = { code: row[0], name: row[1], language: practiceLanguage(row) };
       if (note) note.textContent = "Suggested country: " + suggested.name + ". You can choose a different country.";
       if (!picked) {
         picked = { code: suggested.code, name: suggested.name, language: suggested.language };
@@ -1297,6 +1307,7 @@
       Swahili: { hello: "habari", thanks: "asante" },
       Luganda: { hello: "oli otya", thanks: "webale" },
       Kinyarwanda: { hello: "muraho", thanks: "murakoze" },
+      Kirundi: { hello: "bite", thanks: "urakoze" },
       English: { hello: "hello", thanks: "thank you" },
       French: { hello: "bonjour", thanks: "merci" },
       Arabic: { hello: "marhaba", thanks: "shukran" },
@@ -1304,63 +1315,166 @@
       Yoruba: { hello: "bawo", thanks: "o se" },
       Igbo: { hello: "ndewo", thanks: "daalu" },
       Hausa: { hello: "sannu", thanks: "na gode" },
-      Akan: { hello: "", thanks: "medaase" },
+      Akan: { hello: "maakye", thanks: "medaase" },
       Zulu: { hello: "sawubona", thanks: "ngiyabonga" },
+      Xhosa: { hello: "molo", thanks: "enkosi" },
+      Sesotho: { hello: "dumela", thanks: "kea leboha" },
+      Setswana: { hello: "dumela", thanks: "ke a leboga" },
+      Afrikaans: { hello: "hallo", thanks: "dankie" },
+      Shona: { hello: "mhoro", thanks: "ndatenda" },
+      Somali: { hello: "salaam", thanks: "mahadsanid" },
+      Lingala: { hello: "mbote", thanks: "matondi" },
       Portuguese: { hello: "olá", thanks: "obrigado" },
-      Spanish: { hello: "hola", thanks: "gracias" }
+      Spanish: { hello: "hola", thanks: "gracias" },
+      German: { hello: "hallo", thanks: "danke" },
+      Italian: { hello: "ciao", thanks: "grazie" },
+      Dutch: { hello: "hallo", thanks: "dank je" },
+      Chinese: { hello: "nǐ hǎo", thanks: "xiè xie" },
+      Japanese: { hello: "konnichiwa", thanks: "arigatō" },
+      Korean: { hello: "annyeong", thanks: "gomawo" },
+      Hindi: { hello: "namaste", thanks: "dhanyavaad" },
+      Urdu: { hello: "assalam o alaikum", thanks: "shukriya" },
+      Bengali: { hello: "nomoshkar", thanks: "dhonnobad" },
+      Russian: { hello: "privet", thanks: "spasibo" },
+      Turkish: { hello: "merhaba", thanks: "teşekkürler" },
+      Greek: { hello: "geia", thanks: "efcharistó" },
+      Polish: { hello: "cześć", thanks: "dziękuję" },
+      Swedish: { hello: "hej", thanks: "tack" },
+      Norwegian: { hello: "hei", thanks: "takk" },
+      Danish: { hello: "hej", thanks: "tak" },
+      Finnish: { hello: "hei", thanks: "kiitos" },
+      Indonesian: { hello: "halo", thanks: "terima kasih" },
+      Malay: { hello: "hello", thanks: "terima kasih" },
+      Thai: { hello: "sawasdee", thanks: "khop khun" },
+      Vietnamese: { hello: "xin chào", thanks: "cảm ơn" },
+      Filipino: { hello: "kamusta", thanks: "salamat" },
+      Persian: { hello: "salam", thanks: "moteshakeram" },
+      Wolof: { hello: "nanga def", thanks: "jërëjëf" },
+      Chichewa: { hello: "moni", thanks: "zikomo" },
+      Bemba: { hello: "muli shani", thanks: "natotela" }
     };
     function clipChat(text) {
       var t = String(text || "").replace(/\s+/g, " ").trim();
       if (t.length > 60) t = t.slice(0, 60).trim() + "...";
       return t;
     }
-    function agreed(text) {
-      return /\b(yes|yeah|yep|ok|okay|correct|right|ndio|sawa|ndiyo)\b/i.test(text || "");
+    function partnerName() {
+      return partner && partner.name ? partner.name : "there";
     }
-    function lineFor(language, index, countryName, userText) {
-      var name = partner && partner.name ? partner.name : "there";
-      var place = partner && partner.place ? partner.place : "abroad";
-      var heard = clipChat(userText);
-      var quote = heard ? " You wrote \"" + heard + "\"." : "";
-      if (language === "English") {
-        var chats = [
-          [
-            "Hi, I am " + name + " from " + place + ". How is your day going?",
-            "Thanks for chatting." + quote + " What are you doing right now?",
-            "That is good to hear. What is the weather like where you are?",
-            "I am enjoying this. What is one thing you want to do this week?"
-          ],
-          [
-            "Hi, I am " + name + ". I felt like a normal chat. What food do you like?",
-            "Oh, nice." + quote + " Do you cook that at home?",
-            "I am in " + place + ". What do people usually eat where you live?",
-            "This chat is fun. Tell me one meal you had today."
-          ],
-          [
-            "Hi, I am " + name + " from " + place + ". What do you like to do on a free day?",
-            "I read that." + quote + " Who do you usually spend time with?",
-            "Sounds good. Do you listen to music, or do you prefer being outside?",
-            "Glad we are chatting. What are you looking forward to this week?"
-          ]
+    function partnerPlace() {
+      return partner && partner.place ? partner.place : "abroad";
+    }
+    function ensureChatStyle() {
+      if (session.chatStyle === "chat" || session.chatStyle === "learn") return session.chatStyle;
+      session.chatStyle = Math.random() < 0.5 ? "chat" : "learn";
+      writeSession(session);
+      return session.chatStyle;
+    }
+    function hear(text) {
+      var raw = String(text || "").replace(/\s+/g, " ").trim();
+      var t = raw.toLowerCase();
+      return {
+        raw: raw,
+        t: t,
+        greeting: /^(hi|hello|hey|hiya|yo|good morning|good afternoon|good evening|habari|bonjour|hola|ciao|hallo|muraho|sawubona|selam)\b/.test(t),
+        how: /\b(how are you|how r you|how're you|how's it going|how is your day|how do you do|what'?s up|whats up|wassup)\b/.test(t) || /^(fine|good|great|well|not bad|i am fine|i'm fine|im fine|i am good|i'm good|am good|am fine)\b/.test(t),
+        yes: /^(yes|yeah|yep|yup|ok|okay|sure|of course|correct|right|ndio|sawa|ndiyo|oui|si)\b/.test(t),
+        no: /^(no|nope|nah|not really|hapana|non)\b/.test(t),
+        thanks: /\b(thank|thanks|asante|webale|merci|gracias)\b/.test(t),
+        bye: /\b(bye|goodbye|see you|good night|take care)\b/.test(t),
+        name: /\b(?:my name is|i am called|i'm called|call me)\s+([A-Za-z][A-Za-z'\- ]{1,24})/i.exec(raw),
+        iam: /^(?:i am|i'm|im)\s+([A-Za-z][A-Za-z'\-]{1,20})\s*[.!]?\s*$/i.exec(raw),
+        from: /\b(?:i am from|i'm from|im from|i live in)\b\s+(.{2,40})/i.exec(raw),
+        like: /\b(?:i like|i love|i enjoy)\s+(.{2,40})/i.exec(raw),
+        food: /\b(food|eat|eating|hungry|lunch|dinner|breakfast|rice|chapati|ugali|matoke|pizza|tea|coffee)\b/.test(t),
+        weather: /\b(weather|rain|sunny|hot|cold|wind)\b/.test(t),
+        work: /\b(work|job|school|study|student|class|office)\b/.test(t),
+        music: /\b(music|song|sing)\b/.test(t),
+        sport: /\b(football|soccer|sport|game|match)\b/.test(t),
+        family: /\b(family|mother|father|mum|mom|dad|sister|brother|kids|children)\b/.test(t),
+        question: /\?\s*$/.test(t) || /^(what|where|who|why|when|how|which|can you|do you|are you)\b/.test(t)
+      };
+    }
+    function ownName(heard) {
+      if (heard.name) return heard.name[1].replace(/\s+/g, " ").trim();
+      if (!heard.iam) return "";
+      var word = heard.iam[1].toLowerCase();
+      if (/^(fine|good|ok|okay|well|great|tired|here|happy|busy|from|in)$/.test(word)) return "";
+      return heard.iam[1];
+    }
+    function chatLine(index, userText) {
+      var name = partnerName();
+      var place = partnerPlace();
+      var home = session.name || "your country";
+      if (!index) {
+        var opens = [
+          "Hi, I am " + name + " from " + place + ". How is your day going?",
+          "Hello, I am " + name + ". I am in " + place + ". What are you doing today?",
+          "Hi, I am " + name + " from " + place + ". Nice to meet someone from " + home + ". What would you like to talk about?"
         ];
-        var chat = chats[(name.charCodeAt(0) || 0) % chats.length];
-        return chat[index] || chat[chat.length - 1];
+        return opens[((name.charCodeAt(0) || 0) + (session.code ? session.code.charCodeAt(0) : 0)) % opens.length];
       }
+      var heard = hear(userText);
+      var who = ownName(heard);
+      if (heard.bye) return "It was good talking with you. Take care.";
+      if (heard.thanks) return "You are welcome. What else is happening with you today?";
+      if (heard.how) return "I am doing well, thank you. How is your day in " + home + "?";
+      if (who) return "Nice to meet you, " + who + ". I am " + name + " from " + place + ". What do you enjoy doing?";
+      if (heard.from) return "Thanks for telling me. I am in " + place + ". What is a normal day like for you?";
+      if (heard.like) return "That is a nice thing to enjoy. What do you like most about " + clipChat(heard.like[1]) + "?";
+      if (heard.food) return "That sounds good. Do you usually have that at home?";
+      if (heard.weather) return "I hope the weather is kind where you are. It is an ordinary day here in " + place + ".";
+      if (heard.work) return "That sounds busy. Do you enjoy it?";
+      if (heard.music) return "I like music too. What do you listen to?";
+      if (heard.sport) return "That sounds fun. Do you play, or do you watch?";
+      if (heard.family) return "Family matters. Are they close by?";
+      if (heard.yes) return index === 1 ? "Good. Tell me a little more about your day." : "I am glad. What are you hoping to do later?";
+      if (heard.no) return "That is all right. What would you rather talk about?";
+      if (heard.greeting) return "Hello. I am " + name + ". How are you today?";
+      if (/\b(pay|payment|money|withdraw|bonus|earn)\b/.test(heard.t)) return "I am just here to chat. How is your day going?";
+      if (heard.question) {
+        if (/\b(where|from)\b/.test(heard.t)) return "I am in " + place + ". Where are you chatting from?";
+        if (/\b(name|who are you|who're you)\b/.test(heard.t)) return "I am " + name + ", from " + place + ". What is your name?";
+        if (/\b(age|old)\b/.test(heard.t)) return "I would rather talk about the day. What are you doing right now?";
+        if (/\b(language|speak)\b/.test(heard.t)) return "I am writing in English here. Which language do you use at home?";
+        return "Good question. I am here for an ordinary chat from " + place + ". What about you?";
+      }
+      if (index === 1) return "Thanks for that. What is something you like about " + home + "?";
+      if (index === 2) return "That is interesting. Is that part of your usual day?";
+      return "I am glad we are talking. Tell me one more thing about your day.";
+    }
+    function learnLine(language, index, userText) {
+      var name = partnerName();
+      var place = partnerPlace();
       var words = WORDS[language] || { hello: "", thanks: "" };
       var hello = words.hello;
       var thanks = words.thanks;
-      var steps = [
-        "Hi, I am " + name + ". I want to learn " + language + ". Can you help me practice in this chat?",
-        "Thank you for writing back." + quote + (hello
-          ? " I want to learn " + language + ", so is " + hello + " the word for hello?"
-          : " I want to learn " + language + ". Can you type the word for hello?"),
-        (heard && agreed(heard)
-          ? "Good, I will use " + (hello || "that word") + " for hello."
-          : "Okay, I will follow what you typed." + quote) +
-          (thanks ? " Does " + thanks + " mean thank you?" : " What is the word for thank you?"),
-        "I am still new to " + language + "." + quote + " Please type one short line I can copy and practice."
-      ];
-      return steps[index] || steps[steps.length - 1];
+      var helloAsk = hello ? "Is " + hello + " how you say hello in " + language + "?" : "Can you type hello in " + language + "?";
+      var thanksAsk = thanks ? "Does " + thanks + " mean thank you?" : "What is the word for thank you in " + language + "?";
+      if (!index) return "Hi, I am " + name + " from " + place + ". I want to learn " + language + ". Can you help me practice in this chat?";
+      var heard = hear(userText);
+      var who = ownName(heard);
+      if (heard.bye) return "Thank you for the practice. Take care.";
+      if (heard.no) return "That is okay. If you have a moment, could you still type hello in " + language + "?";
+      if (hello && heard.t.indexOf(hello) !== -1) return "Yes, " + hello + ". I will use that for hello. " + thanksAsk;
+      if (thanks && heard.t.indexOf(thanks) !== -1) return "Thank you. I have " + thanks + " now. Can you use it in one short sentence?";
+      if (heard.how) return "I am well, thank you. How do I ask that in " + language + "?";
+      if (who) return "Nice to meet you, " + who + ". I am " + name + ". " + helloAsk;
+      if (heard.yes) return index === 1 ? "Thank you. " + helloAsk : "Good. " + thanksAsk;
+      if (heard.greeting) return "Hello. I want to answer in " + language + ". " + helloAsk;
+      if (heard.food) return "That sounds nice. What is the " + language + " word for food?";
+      if (heard.weather) return "I hope the weather is good there. How do I say that in " + language + "?";
+      if (heard.like) return "That is good to hear. Can you tell me the " + language + " word for it?";
+      if (heard.question && /\b(who|name)\b/.test(heard.t)) return "I am " + name + " from " + place + ". I am here to learn " + language + ". What is your name?";
+      if (heard.question && /\bwhere\b/.test(heard.t)) return "I am in " + place + ". Can you still show me one simple " + language + " word?";
+      if (heard.raw && heard.raw.length <= 24 && heard.raw.indexOf(" ") === -1) return "Is " + heard.raw + " a " + language + " word I should learn?";
+      if (index === 1) return "Thank you for writing. " + helloAsk;
+      if (index === 2) return "I am following you. " + thanksAsk;
+      return "This is helping. Please type one short " + language + " line I can copy.";
+    }
+    function lineFor(language, index, countryName, userText) {
+      if (ensureChatStyle() === "chat") return chatLine(index, userText);
+      return learnLine(language, index, userText);
     }
     function pickPartner(code) {
       var pool = [
@@ -1380,6 +1494,19 @@
       }
       return pool[0];
     }
+    (function alignCountryLanguage() {
+      if (!window.VUMBELA_COUNTRIES || readMessages().messages.length) return;
+      var row = null;
+      var i;
+      for (i = 0; i < window.VUMBELA_COUNTRIES.length; i += 1) {
+        if (window.VUMBELA_COUNTRIES[i][0] === session.code) { row = window.VUMBELA_COUNTRIES[i]; break; }
+      }
+      var local = practiceLanguage(row);
+      if (local && session.language !== local) {
+        session.language = local;
+        writeSession(session);
+      }
+    })();
     var partner = pickPartner(session.code);
     function usedCount() { return Math.max(readMessages().messages.length, serverUsed); }
     function remaining() { return Math.max(0, FREE_LIMIT - usedCount()); }
@@ -1799,7 +1926,7 @@
         btn.appendChild(hint);
       }
       btn.addEventListener("click", function () {
-        picked = { code: row[0], name: row[1], language: row[2] || "English" };
+        picked = { code: row[0], name: row[1], language: practiceLanguage(row) };
         list.querySelectorAll("button").forEach(function (el) { el.setAttribute("aria-selected", el === btn ? "true" : "false"); });
         continueBtn.disabled = false;
       });
@@ -1841,7 +1968,7 @@
     function suggestCountry(code) {
       var row = countryByCode(code);
       if (!row) return;
-      suggested = { code: row[0], name: row[1], language: row[2] || "English" };
+      suggested = { code: row[0], name: row[1], language: practiceLanguage(row) };
       var note = countryCard.querySelector("[data-country-suggest]");
       if (note) note.textContent = "Suggested country: " + suggested.name + ". You can choose a different country.";
       if (!picked) {

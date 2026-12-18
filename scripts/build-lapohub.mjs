@@ -56,7 +56,7 @@ function shell({ title, description, pathname, body, noindex = false }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/lapo.css">
+<link rel="stylesheet" href="/assets/lapo.css?v=25">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -101,8 +101,8 @@ function shell({ title, description, pathname, body, noindex = false }) {
   </div>
   <div class="wrap fine" style="margin-top:18px">© 2026 Vumbela · <a href="${SITE}/">vumbela.com</a></div>
 </footer>
-<script src="/assets/lapo.js?v=17" defer></script>
-<script src="/pwa-install.js" defer></script>
+<script src="/assets/lapo.js?v=22" defer></script>
+<script src="/pwa-install.js?v=4" defer></script>
 </body>
 </html>`;
 }
@@ -289,8 +289,8 @@ pages.push({
         <div class="lgc-body">
           <ul class="lgc-members" data-live-members></ul>
           <div class="lgc-feed" data-live-feed></div>
-          <p class="lgc-reward"><span>Potential welcome bonus</span><strong>UGX 10,000</strong><a href="/bonus/">Eligibility</a></p>
-          <p class="lgc-fine">Uganda promotion. Other regions: USD 2. An estimate, not a guaranteed payment.</p>
+          <p class="lgc-reward"><span>Potential welcome bonus</span><strong>UGX 15,000</strong><a href="/bonus/">Eligibility</a></p>
+          <p class="lgc-fine">Uganda promotion. Other regions: USD 3. An estimate, not a guaranteed payment.</p>
           <a class="lgc-join" href="/chat/country/">Start Chat →</a>
         </div>
       </aside>
@@ -315,11 +315,11 @@ pages.push({
       <div>
         <p class="kicker">Welcome bonus</p>
         <h2>A promotion</h2>
-        <p>Uganda: UGX 10,000. Other regions: USD 2. Added to your active account wallet and credited for active users immediately after activation.</p>
+        <p>Uganda: UGX 15,000. Other regions: USD 3. Added to your active account wallet and credited for active users immediately after activation.</p>
         <p style="margin-top:12px"><a class="btn btn-blue btn-pop" href="/bonus/">Read eligibility</a></p>
       </div>
-      <div><div class="amount">UGX 10,000</div><p>Added to active Uganda accounts immediately after activation.</p></div>
-      <div><div class="amount">USD 2</div><p>Added to active accounts in other regions immediately after activation.</p></div>
+      <div><div class="amount">UGX 15,000</div><p>Added to active Uganda accounts immediately after activation.</p></div>
+      <div><div class="amount">USD 3</div><p>Added to active accounts in other regions immediately after activation.</p></div>
     </div>
   </section>
   <section class="wrap section">
@@ -765,9 +765,9 @@ pages.push({
   pathname: "/bonus/",
   title: "Welcome bonus — Vumbela",
   description: "The Vumbela welcome bonus is a promotion added to your active account wallet and credited immediately after activation.",
-  body: `${pageHero("Promotion", "Welcome bonus", "This promotion is UGX 10,000 for Uganda and USD 2 for other regions. It is added to your active account wallet and credited for active users immediately after activation.")}
+  body: `${pageHero("Promotion", "Welcome bonus", "This promotion is UGX 15,000 for Uganda and USD 3 for other regions. It is added to your active account wallet and credited for active users immediately after activation.")}
   <section class="wrap section grid-2">
-    <article class="panel"><p class="kicker">Your promotion</p><h2 data-bonus-place>Other regions</h2><p class="stat" data-bonus-amount>USD 2</p><p data-bonus-status class="muted"></p>
+    <article class="panel"><p class="kicker">Your promotion</p><h2 data-bonus-place>Other regions</h2><p class="stat" data-bonus-amount>USD 3</p><p data-bonus-status class="muted"></p>
       <form data-profile-form class="form-grid" style="margin-top:12px">
         <label>Region for this display<select name="region"><option value="UG">Uganda</option><option value="OTHER">Other regions</option></select></label>
         <input type="hidden" name="displayName" value="">
@@ -780,7 +780,7 @@ pages.push({
       <ul class="list">
         <li>Register through the official Vumbela link and activate your account.</li>
         <li>One promotion per person.</li>
-        <li>Uganda: UGX 10,000. Other regions: USD 2.</li>
+        <li>Uganda: UGX 15,000. Other regions: USD 3.</li>
         <li>The promotion is added to your active account wallet.</li>
         <li>Active users are credited immediately after activation.</li>
       </ul>
@@ -789,7 +789,7 @@ pages.push({
   </section>
   <section class="wrap section prose">
     <h2>Terms</h2>
-    <p>The welcome bonus is a promotion. It is added to your active account wallet. Active users are credited immediately after activation. Uganda is credited UGX 10,000. Other regions are credited USD 2.</p>
+    <p>The welcome bonus is a promotion. It is added to your active account wallet. Active users are credited immediately after activation. Uganda is credited UGX 15,000. Other regions are credited USD 3.</p>
     <p>Duplicate accounts, misleading details, or a registration that does not use the official link fall outside this promotion.</p>
     <p>See also the <a href="/terms/">site terms</a> and your <a href="/dashboard/">dashboard status</a>.</p>
   </section>`
@@ -886,7 +886,7 @@ pages.push({
   <section class="wrap section prose">
     <p>Vumbela provides a website for international communication, language exchange, digital learning, and interactive activities. Chat accounts are created at the official registration URL. This website is not a second chat server.</p>
     <p>You agree not to misuse the site or attempt to break into it. Activity rewards, saved items, and lesson progress on this website stay in your browser. They are not cash withdrawals.</p>
-    <p>The welcome bonus is a promotion of UGX 10,000 for Uganda and USD 2 for other regions. It is added to your active account wallet and credited for active users immediately after activation.</p>
+    <p>The welcome bonus is a promotion of UGX 15,000 for Uganda and USD 3 for other regions. It is added to your active account wallet and credited for active users immediately after activation.</p>
     <p>TikTok-style tasks are not an official TikTok program and do not promise earnings.</p>
     <p>Learning progress stored in your browser can be cleared by you or by the browser. It is not a credential.</p>
     <p>Questions: <a href="mailto:${EMAIL}">${EMAIL}</a> or the <a href="${WA}">WhatsApp Channel</a>.</p>
