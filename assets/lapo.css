@@ -359,8 +359,8 @@ a.btn.wa-live:hover,
 .lgc-stack { display: grid; gap: 12px; min-width: 0; }
 .lgc-card {
   background:
-    radial-gradient(520px 220px at 100% 0%, rgba(20, 110, 130, 0.16), transparent 62%),
-    linear-gradient(180deg, #dceef2 0%, #c5dbe3 100%);
+    radial-gradient(520px 220px at 100% 0%, rgba(122, 86, 168, 0.18), transparent 62%),
+    linear-gradient(180deg, #f4eef8 0%, #e3d4f0 100%);
   color: var(--ink);
   border-radius: 28px;
   overflow: hidden;
@@ -987,8 +987,8 @@ a.card:hover { transform: translateY(-3px); }
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: 14px;
   background:
-    radial-gradient(520px 220px at 100% 0%, rgba(20, 110, 130, 0.16), transparent 62%),
-    linear-gradient(180deg, #dceef2 0%, #c5dbe3 100%);
+    radial-gradient(520px 220px at 100% 0%, rgba(122, 86, 168, 0.18), transparent 62%),
+    linear-gradient(180deg, #f4eef8 0%, #e3d4f0 100%);
   color: var(--ink);
   border: 1px solid rgba(11, 61, 74, 0.1);
   border-radius: 28px;
