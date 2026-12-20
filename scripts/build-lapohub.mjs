@@ -24,6 +24,12 @@ function current(pathname, href) {
 
 function shell({ title, description, pathname, body, noindex = false }) {
   const canonical = SITE + (pathname === "/" ? "/" : pathname);
+  const websiteSchema = pathname === "/"
+    ? `<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Vumbela","alternateName":"Vumbela International","url":"https://vumbela.com/"}
+</script>
+`
+    : "";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,6 +54,7 @@ function shell({ title, description, pathname, body, noindex = false }) {
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${SITE}/assets/og-vumbela.png">
+${websiteSchema}
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
@@ -261,8 +268,8 @@ const pages = [];
 
 pages.push({
   pathname: "/",
-  title: "Vumbela — international chat, language exchange, and digital learning",
-  description: "Vumbela is a digital platform for international communication, language exchange, digital learning, interactive activities, and online education.",
+  title: "Vumbela – International Chat, Language Exchange & Digital Learning.",
+  description: "Vumbela is the official website for international chat, language exchange, digital learning, and earning opportunities. Connect with people in other countries and get started.",
   body: `<section class="wrap hero">
     <div>
       <h1><span class="hero-welcome">Welcome to Vumbela</span><span class="hero-type" data-hero-type><span class="sr-only">Chat with people in other countries.</span><span class="hero-type-sizer" aria-hidden="true">Chat with people <em>in other countries.</em></span><span class="hero-type-live" aria-hidden="true"></span></span></h1>
