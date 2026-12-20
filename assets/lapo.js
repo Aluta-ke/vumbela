@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var REG = "https://www.lofthela.com/user/register.php?ref=Lapohub";
+  var REG = "https://www.lofthela.com/user/register.php?ref=Workfromhome";
 
   function practiceLanguage(row) {
     if (!row) return "English";

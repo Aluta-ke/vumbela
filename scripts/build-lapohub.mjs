@@ -5,8 +5,8 @@ import { createCanvas } from "@napi-rs/canvas";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://vumbela.com";
-const REG = "https://www.lofthela.com/user/register.php?ref=Lapohub";
-const WA = "https://whatsapp.com/channel/0029Vb9LffkH5JLt7PSzt42a";
+const REG = "https://www.lofthela.com/user/register.php?ref=Workfromhome";
+const WA = "https://whatsapp.com/channel/0029Vb8jB9MDeONAReHy3L1d";
 const EMAIL = "vumbela2@gmail.com";
 
 function esc(value) {
