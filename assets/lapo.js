@@ -14,6 +14,7 @@
 
   function isChatLaunch(link) {
     var text = (link.textContent || "").replace(/\s+/g, " ").trim();
+    if (text === "Start Chat" && link.closest(".hero") && !link.closest(".lgc-card")) return false;
     if (text === "Start Chat" || text === "Start Chat →" || text === "Choose country" || text === "Register to chat") return true;
     if (text !== "Start" && text !== "Register") return false;
     if (link.closest(".lgc-card, .hero")) return true;

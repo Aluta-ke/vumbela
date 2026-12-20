@@ -108,7 +108,7 @@ ${websiteSchema}
   </div>
   <div class="wrap fine" style="margin-top:18px">© 2026 Vumbela · <a href="${SITE}/">vumbela.com</a></div>
 </footer>
-<script src="/assets/lapo.js?v=22" defer></script>
+<script src="/assets/lapo.js?v=23" defer></script>
 <script src="/pwa-install.js?v=4" defer></script>
 </body>
 </html>`;
@@ -276,7 +276,7 @@ pages.push({
       <script>(function(){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("type-ready");}catch(e){}})();</script>
       <p class="lede">Vumbela is a home for international conversations, Language exchange and digital learning offering endless earning opportunities. Choose your country, then send three free messages for trial and create your account immediately to get started.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold btn-pop" href="/chat/country/">Start Chat</a>
+        <a class="btn btn-gold btn-pop" href="${REG}" target="_blank" rel="noopener noreferrer">Start Chat</a>
         <a class="btn btn-live" href="/chat/">How chat works</a>
         <a class="btn btn-wa" href="${WA}" target="_blank" rel="noopener noreferrer">Contact Us</a>
       </div>
